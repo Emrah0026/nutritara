@@ -237,6 +237,7 @@ async def get_recipe(request: GetRecipeRequest):
 @api_router.get("/meals", response_model=List[MealAnalysis])
 async def get_meals():
     """Tüm yemek analizlerini getir"""
+    # Using index on timestamp for optimized sorting
     meals = await db.meals.find().sort("timestamp", -1).to_list(100)
     return [MealAnalysis(**meal) for meal in meals]
 
