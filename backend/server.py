@@ -310,6 +310,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.on_event("startup")
+async def startup_db_indexes():
+    """Create database indexes for optimal performance"""
+    try:
+        # Create indexes for meals collection
+        await db.meals.create_index([("timestamp", -1)])
+        await db.meals.create_index("id", unique=True)
+        
+        # Create indexes for recipes collection
+        await db.recipes.create_index([("timestamp", -1)])
+        await db.recipes.create_index("id", unique=True)
+        
+        logger.info("Database indexes created successfully")
+    except Exception as e:
+        logger.error(f"Error creating indexes: {str(e)}")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
