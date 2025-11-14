@@ -272,10 +272,11 @@ async def get_daily_stats(date: Optional[str] = None):
     start_date = datetime.strptime(date, "%Y-%m-%d")
     end_date = datetime.strptime(date, "%Y-%m-%d").replace(hour=23, minute=59, second=59)
     
-    # O gün için yemekleri al
-    meals = await db.meals.find({
-        "timestamp": {"$gte": start_date, "$lte": end_date}
-    }).to_list(1000)
+    # O gün için yemekleri al (image_base64 hariç, sadece besin değerleri)
+    meals = await db.meals.find(
+        {"timestamp": {"$gte": start_date, "$lte": end_date}},
+        {"image_base64": 0}  # Exclude large base64 images for performance
+    ).to_list(1000)
     
     # İstatistikleri hesapla
     total_calories = sum(meal.get('calories', 0) for meal in meals)
