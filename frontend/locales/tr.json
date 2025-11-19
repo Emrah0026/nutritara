@@ -1,0 +1,89 @@
+{
+  "common": {
+    "appName": "NutriTara",
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "success": "Başarılı",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "save": "Kaydet",
+    "close": "Kapat"
+  },
+  "tabs": {
+    "home": "Ana Sayfa",
+    "camera": "Tara",
+    "history": "Geçmiş",
+    "profile": "Profil"
+  },
+  "home": {
+    "greeting": "Merhaba! 👋",
+    "subtitle": "Bugün nasıl beslendim?",
+    "todaySummary": "Bugünün Özeti",
+    "totalCalories": "Toplam Kalori",
+    "kcal": "kcal",
+    "meals": "Öğün",
+    "nutritionValues": "Besin Değerleri",
+    "protein": "Protein",
+    "carbs": "Karbonhidrat",
+    "fat": "Yağ",
+    "quickActions": "Hızlı İşlemler",
+    "scanMeal": "Yemek Tara",
+    "findRecipe": "Tarif Bul"
+  },
+  "camera": {
+    "title": "Yemek Tara",
+    "addPhoto": "Yemek Fotoğrafı Ekle",
+    "takePhoto": "Fotoğraf Çek",
+    "selectFromGallery": "Galeriden Seç",
+    "analyze": "Analiz Et",
+    "permissionRequired": "İzin Gerekli",
+    "permissionMessage": "Kamera ve galeri erişimi gereklidir.",
+    "analyzing": "Analiz ediliyor...",
+    "nutritionTab": "Besin Değerleri",
+    "recipeTab": "Tarif",
+    "ingredients": "Malzemeler",
+    "instructions": "Yapılış",
+    "prepTime": "Hazırlık",
+    "cookTime": "Pişirme",
+    "servings": "Porsiyon",
+    "calories": "Kalori",
+    "scanDescription": "Yemeğinizin fotoğrafını çekin veya galeriden seçin"
+  },
+  "history": {
+    "title": "Geçmiş",
+    "all": "Tümü",
+    "favorites": "Favoriler",
+    "noMeals": "Henüz yemek yok",
+    "noMealsDescription": "Yemek tarayın ve buradan takip edin",
+    "noFavorites": "Favori yok",
+    "noFavoritesDescription": "Henüz favori eklemediniz",
+    "deleteConfirm": "Bu yemek kaydını silmek istediğinizden emin misiniz?",
+    "deleteSuccess": "Yemek silindi",
+    "deleteError": "Yemek silinemedi"
+  },
+  "profile": {
+    "title": "Profil",
+    "user": "NutriTara Kullanıcısı",
+    "subtitle": "Sağlıklı yaşamın takipçisi",
+    "totalMeals": "Toplam Yemek",
+    "today": "Bugün",
+    "weekly": "Haftalık",
+    "favorites": "Favoriler",
+    "settings": "Ayarlar",
+    "notifications": "Bildirimler",
+    "privacy": "Gizlilik",
+    "helpSupport": "Yardım ve Destek",
+    "about": "Hakkında",
+    "language": "Dil",
+    "version": "Versiyon",
+    "description": "Yemeklerinizi tarayın, besin değerlerini öğrenin ve sağlıklı yaşayın"
+  },
+  "splash": {
+    "tagline": "Yemeğini Tara, Sağlıklı Yaşa"
+  },
+  "languages": {
+    "turkish": "Türkçe",
+    "english": "English",
+    "selectLanguage": "Dil Seçin"
+  }
+}

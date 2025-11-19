@@ -1,0 +1,89 @@
+{
+  "common": {
+    "appName": "NutriTara",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "close": "Close"
+  },
+  "tabs": {
+    "home": "Home",
+    "camera": "Scan",
+    "history": "History",
+    "profile": "Profile"
+  },
+  "home": {
+    "greeting": "Hello! 👋",
+    "subtitle": "How did I eat today?",
+    "todaySummary": "Today's Summary",
+    "totalCalories": "Total Calories",
+    "kcal": "kcal",
+    "meals": "Meal",
+    "nutritionValues": "Nutrition Values",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "quickActions": "Quick Actions",
+    "scanMeal": "Scan Meal",
+    "findRecipe": "Find Recipe"
+  },
+  "camera": {
+    "title": "Scan Meal",
+    "addPhoto": "Add Food Photo",
+    "takePhoto": "Take Photo",
+    "selectFromGallery": "Choose from Gallery",
+    "analyze": "Analyze",
+    "permissionRequired": "Permission Required",
+    "permissionMessage": "Camera and gallery access is required.",
+    "analyzing": "Analyzing...",
+    "nutritionTab": "Nutrition",
+    "recipeTab": "Recipe",
+    "ingredients": "Ingredients",
+    "instructions": "Instructions",
+    "prepTime": "Prep Time",
+    "cookTime": "Cook Time",
+    "servings": "Servings",
+    "calories": "Calories",
+    "scanDescription": "Take a photo of your meal or choose from gallery"
+  },
+  "history": {
+    "title": "History",
+    "all": "All",
+    "favorites": "Favorites",
+    "noMeals": "No meals yet",
+    "noMealsDescription": "Scan meals and track them here",
+    "noFavorites": "No favorites",
+    "noFavoritesDescription": "You haven't added any favorites yet",
+    "deleteConfirm": "Are you sure you want to delete this meal record?",
+    "deleteSuccess": "Meal deleted",
+    "deleteError": "Could not delete meal"
+  },
+  "profile": {
+    "title": "Profile",
+    "user": "NutriTara User",
+    "subtitle": "Healthy living follower",
+    "totalMeals": "Total Meals",
+    "today": "Today",
+    "weekly": "Weekly",
+    "favorites": "Favorites",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "privacy": "Privacy",
+    "helpSupport": "Help & Support",
+    "about": "About",
+    "language": "Language",
+    "version": "Version",
+    "description": "Scan your meals, learn nutrition values and live healthy"
+  },
+  "splash": {
+    "tagline": "Scan Your Food, Live Healthy"
+  },
+  "languages": {
+    "turkish": "Türkçe",
+    "english": "English",
+    "selectLanguage": "Select Language"
+  }
+}
