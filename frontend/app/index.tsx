@@ -2,9 +2,11 @@ import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
 export default function SplashScreen() {
   const router = useRouter();
+  const { t } = useTranslation();
 
   useEffect(() => {
     // Navigate to main app after splash
@@ -19,8 +21,8 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <View style={styles.logoContainer}>
         <Ionicons name="nutrition" size={80} color="#4CAF50" />
-        <Text style={styles.appName}>NutriTara</Text>
-        <Text style={styles.tagline}>Yemeğini Tara, Sağlıklı Yaşa</Text>
+        <Text style={styles.appName}>{t('common.appName')}</Text>
+        <Text style={styles.tagline}>{t('splash.tagline')}</Text>
       </View>
       <ActivityIndicator size="large" color="#4CAF50" style={styles.loader} />
     </View>

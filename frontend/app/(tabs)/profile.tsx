@@ -5,16 +5,19 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 import { useMealStore } from '../../stores/mealStore';
 import { getDailyStats } from '../../utils/api';
+import LanguageSelector from '../../components/LanguageSelector';
 
 export default function ProfileScreen() {
+  const { t } = useTranslation();
   const { meals, dailyStats, setDailyStats } = useMealStore();
   const [weeklyCalories, setWeeklyCalories] = useState(0);
+  const [showLanguageSelector, setShowLanguageSelector] = useState(false);
 
   useEffect(() => {
     loadStats();
@@ -80,33 +83,33 @@ export default function ProfileScreen() {
           <View style={styles.profileAvatar}>
             <Ionicons name="person" size={40} color="#4CAF50" />
           </View>
-          <Text style={styles.profileName}>NutriTara Kullanıcısı</Text>
-          <Text style={styles.profileSubtitle}>Sağlıklı yaşamın takipçisi</Text>
+          <Text style={styles.profileName}>{t('profile.user')}</Text>
+          <Text style={styles.profileSubtitle}>{t('profile.subtitle')}</Text>
         </View>
 
         {/* Stats Grid */}
         <View style={styles.statsContainer}>
           <StatCard
             icon="restaurant"
-            title="Toplam Yemek"
+            title={t('profile.totalMeals')}
             value={meals.length.toString()}
             color="#4CAF50"
           />
           <StatCard
             icon="flame"
-            title="Bugün"
-            value={`${dailyStats?.total_calories.toFixed(0) || 0} kcal`}
+            title={t('profile.today')}
+            value={`${dailyStats?.total_calories.toFixed(0) || 0} ${t('home.kcal')}`}
             color="#FF6B6B"
           />
           <StatCard
             icon="trending-up"
-            title="Haftalık"
-            value={`${weeklyCalories.toFixed(0)} kcal`}
+            title={t('profile.weekly')}
+            value={`${weeklyCalories.toFixed(0)} ${t('home.kcal')}`}
             color="#4ECDC4"
           />
           <StatCard
             icon="heart"
-            title="Favoriler"
+            title={t('profile.favorites')}
             value={meals.filter((m) => m.is_favorite).length.toString()}
             color="#FFE66D"
           />
@@ -114,27 +117,32 @@ export default function ProfileScreen() {
 
         {/* Menu */}
         <View style={styles.menuContainer}>
-          <Text style={styles.sectionTitle}>Ayarlar</Text>
+          <Text style={styles.sectionTitle}>{t('profile.settings')}</Text>
 
           <View style={styles.menuGroup}>
             <MenuItem
+              icon="language"
+              title={t('profile.language')}
+              onPress={() => setShowLanguageSelector(true)}
+            />
+            <MenuItem
               icon="notifications-outline"
-              title="Bildirimler"
+              title={t('profile.notifications')}
               onPress={() => {}}
             />
             <MenuItem
               icon="shield-checkmark-outline"
-              title="Gizlilik"
+              title={t('profile.privacy')}
               onPress={() => {}}
             />
             <MenuItem
               icon="help-circle-outline"
-              title="Yardım ve Destek"
+              title={t('profile.helpSupport')}
               onPress={() => {}}
             />
             <MenuItem
               icon="information-circle-outline"
-              title="Hakkında"
+              title={t('profile.about')}
               onPress={() => {}}
             />
           </View>
@@ -142,13 +150,19 @@ export default function ProfileScreen() {
 
         {/* App Info */}
         <View style={styles.appInfo}>
-          <Text style={styles.appName}>NutriTara</Text>
-          <Text style={styles.appVersion}>Versiyon 1.0.0</Text>
+          <Text style={styles.appName}>{t('common.appName')}</Text>
+          <Text style={styles.appVersion}>{t('profile.version')} 1.0.0</Text>
           <Text style={styles.appDescription}>
-            Yemeklerinizi tarayın, besin değerlerini öğrenin ve sağlıklı yaşayın
+            {t('profile.description')}
           </Text>
         </View>
       </ScrollView>
+
+      {/* Language Selector Modal */}
+      <LanguageSelector
+        visible={showLanguageSelector}
+        onClose={() => setShowLanguageSelector(false)}
+      />
     </SafeAreaView>
   );
 }
